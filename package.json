@@ -1,0 +1,42 @@
+{
+  "name": "fgbmi-chapter-os",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter @chapter-os/shared build && pnpm -r --filter !@chapter-os/shared build",
+    "dev": "pnpm --filter @chapter-os/shared build && pnpm -r --parallel --filter !@chapter-os/shared dev",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm --filter @chapter-os/shared build && pnpm -r typecheck",
+    "test": "pnpm --filter @chapter-os/shared build && pnpm -r test",
+    "db:migrate": "pnpm --filter @chapter-os/api db:migrate",
+    "db:seed": "pnpm --filter @chapter-os/api db:seed",
+    "db:reset": "pnpm --filter @chapter-os/api db:reset",
+    "prepare": "husky",
+    "e2e": "pnpm --filter @chapter-os/shared build && pnpm --filter @chapter-os/web test:e2e",
+    "restore-drill": "node scripts/restore-drill.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.30.0",
+    "eslint": "^9.30.0",
+    "globals": "^16.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.0",
+    "prettier": "^3.6.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "^8.40.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs}": [
+      "prettier --write",
+      "eslint --fix"
+    ],
+    "*.{json,md,css,yml,yaml}": [
+      "prettier --write"
+    ]
+  }
+}
